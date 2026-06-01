@@ -20,12 +20,12 @@ def home(request: Request):
     todos = db.query(Todo).all()
 
     return templates.TemplateResponse(
-        "index.html",
-        {
-            "request": request,
-            "todos": todos
-        }
-    )
+    request=request,
+    name="index.html",
+    context={
+        "todos": todos
+    }
+)
 
 
 @app.post("/add")
